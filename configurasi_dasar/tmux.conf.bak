@@ -1,0 +1,78 @@
+# ini adalah backup asli config , remap, color dll
+# yang di ambil dari internet  
+
+
+# ==========================
+# === Konfigurasi Umum ===
+# ==========================
+
+# Set prefix key ke Ctrl+a (default: Ctrl+b)
+# Untuk mengirim Ctrl+a ke aplikasi, tekan Ctrl+a dua kali.
+unbind C-b
+set-option -g prefix C-a
+bind-key C-a send-prefix
+
+# Tingkatkan batas history/scrollback
+set-option -g history-limit 5000
+
+# Mulai penomoran window dan pane dari 1 (default: 0)
+set-option -g base-index 1
+set-window-option -g pane-base-index 1
+set-option -g renumber-windows on
+
+# Aktifkan mode mouse
+# Memungkinkan Anda untuk mengganti window, pane, dan mengubah ukurannya dengan mouse.
+set-option -g mouse on
+
+# ==========================
+# === Key Bindings ===
+# ==========================
+
+# Reload konfigurasi tmux dengan Prefix + r
+bind r source-file ~/.tmux.conf \; display "Konfigurasi di-reload!"
+
+# Membagi pane dengan | dan - (lebih intuitif)
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+unbind '"'
+unbind %
+
+# Navigasi antar pane dengan Alt + Tombol Panah (tanpa prefix)
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D
+
+# Mengubah ukuran pane dengan Ctrl + Tombol Panah (tanpa prefix)
+bind -n C-Left resize-pane -L 5
+bind -n C-Right resize-pane -R 5
+bind -n C-Up resize-pane -U 5
+bind -n C-Down resize-pane -D 5
+
+# ==========================
+# === Tampilan & Warna ===
+# ==========================
+
+# Gunakan 256 warna untuk tampilan yang lebih baik
+set -g default-terminal "screen-256color"
+set -ag terminal-overrides ",xterm-256color:RGB"
+
+# Konfigurasi status bar (pojok kiri)
+set-option -g status-left-length 40
+set-option -g status-left "#[fg=green]Sesi: #S | Host: #H"
+
+# Konfigurasi status bar (pojok kanan)
+set-option -g status-right "#[fg=cyan]%d %b %Y %R"
+
+# Pusatkan daftar window di status bar
+set-option -g status-justify centre
+
+# Atur warna status bar
+#set-option -g status-style "bg=black, fg=white"
+set-option -g status-style "bg=black, fg=white"
+
+# Sorot window yang aktif
+# set-window-option -g window-status-current-style "bg=blue, fg=black" 
+
+# Tampilan notifikasi
+set-option -g message-style "bg=yellow, fg=black"

@@ -160,4 +160,20 @@ dengan menjalankan perintah
 
 ini akan mematikan semua sesi
 
+## masuk ke mode command / command mode
+
+kita bisa masuk ke command mode / terminal di tmux dengan cara 
+
+menekan `leader` lalu `:`
+atau dalam contoh normal
+`ctrl` lalu `b` lalu `:`
+
+ini akan beralih ke command mode , silahkan masukan perintah nya 
+contoh untuk melihat list session 
+`ls`   
+
+> note : jika diluar tmux , kita harus menekan `tmux` lalu perintah nya 
+contoh `tmux ls` 
+jika di dalam command mode /mode terminal tidak usah gunakan kata tmux , tapi langsung saja ke perintah nya  
+
 
